@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Retro Game High Scores</title>
+  <style>
+    body {
+      font-family: "Press Start 2P", monospace;
+      background-color: #111;
+      color: #0f0;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #ff0;
+      text-shadow: 2px 2px 4px #000;
+    }
+    form {
+      margin: 20px auto;
+      background: #222;
+      padding: 15px;
+      width: 300px;
+      border: 2px solid #0f0;
+      border-radius: 10px;
+    }
+    input, button, select {
+      display: block;
+      margin: 10px auto;
+      padding: 5px;
+      font-family: inherit;
+      background: #000;
+      color: #0f0;
+      border: 1px solid #0f0;
+      border-radius: 5px;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+    }
+    th, td {
+      border: 1px solid #0f0;
+      padding: 10px;
+    }
+    th {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Retro Game High Scores 🎮</h1>
+
+  <form id="scoreForm">
+    <input type="text" id="playerName" placeholder="Player Name" required>
+    <input type="text" id="gameName" placeholder="Game Title" required>
+    <input type="number" id="score" placeholder="Score" required min="0">
+    <button type="submit">Submit Score</button>
+  </form>
+
+  <h2>🏆 High Score Table</h2>
+  <table id="highScoreTable">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Game</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById('scoreForm');
+    const tableBody = document.querySelector('#highScoreTable tbody');
+
+    // Load saved scores from localStorage or empty array
+    let highScores = JSON.parse(localStorage.getItem('highScores')) || [];
+
+    function renderTable() {
+      tableBody.innerHTML = '';
+      // Sort by score (highest first)
+      highScores.sort((a, b) => b.score - a.score);
+      highScores.forEach((entry, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${entry.name}</td>
+          <td>${entry.game}</td>
+          <td>${entry.score}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('playerName').value.trim();
+      const game = document.getElementById('gameName').value.trim();
+      const score = parseInt(document.getElementById('score').value);
+
+      if (name && game && !isNaN(score)) {
+        highScores.push({ name, game, score });
+        localStorage.setItem('highScores', JSON.stringify(highScores));
+        form.reset();
+        renderTable();
+      }
+    });
+
+    // Render table on page load
+    renderTable();
+  </script>
+</body>
+</html>
