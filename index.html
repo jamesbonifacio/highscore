@@ -19,24 +19,33 @@
       margin: 20px auto;
       background: #222;
       padding: 15px;
-      width: 300px;
+      width: 320px;
       border: 2px solid #0f0;
       border-radius: 10px;
     }
-    input, button, select {
+    input, button {
       display: block;
       margin: 10px auto;
-      padding: 5px;
+      padding: 8px;
       font-family: inherit;
       background: #000;
       color: #0f0;
       border: 1px solid #0f0;
       border-radius: 5px;
     }
+    .game-section {
+      margin: 40px auto;
+      width: 90%;
+      max-width: 700px;
+      background: #222;
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      padding: 10px;
+    }
     table {
-      margin: 20px auto;
+      margin: 10px auto;
       border-collapse: collapse;
-      width: 80%;
+      width: 90%;
     }
     th, td {
       border: 1px solid #0f0;
@@ -44,6 +53,10 @@
     }
     th {
       background-color: #333;
+    }
+    h2 {
+      color: #ff0;
+      margin-bottom: 5px;
     }
   </style>
 </head>
@@ -57,58 +70,13 @@
     <button type="submit">Submit Score</button>
   </form>
 
-  <h2>🏆 High Score Table</h2>
-  <table id="highScoreTable">
-    <thead>
-      <tr>
-        <th>Rank</th>
-        <th>Player</th>
-        <th>Game</th>
-        <th>Score</th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+  <div id="tablesContainer"></div>
 
   <script>
     const form = document.getElementById('scoreForm');
-    const tableBody = document.querySelector('#highScoreTable tbody');
+    const container = document.getElementById('tablesContainer');
 
-    // Load saved scores from localStorage or empty array
-    let highScores = JSON.parse(localStorage.getItem('highScores')) || [];
+    // Load or initialize score data
+    let highScores = JSON.parse(localStorage.getItem('highScores')) || {};
 
-    function renderTable() {
-      tableBody.innerHTML = '';
-      // Sort by score (highest first)
-      highScores.sort((a, b) => b.score - a.score);
-      highScores.forEach((entry, index) => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${index + 1}</td>
-          <td>${entry.name}</td>
-          <td>${entry.game}</td>
-          <td>${entry.score}</td>
-        `;
-        tableBody.appendChild(row);
-      });
-    }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('playerName').value.trim();
-      const game = document.getElementById('gameName').value.trim();
-      const score = parseInt(document.getElementById('score').value);
-
-      if (name && game && !isNaN(score)) {
-        highScores.push({ name, game, score });
-        localStorage.setItem('highScores', JSON.stringify(highScores));
-        form.reset();
-        renderTable();
-      }
-    });
-
-    // Render table on page load
-    renderTable();
-  </script>
-</body>
-</html>
+    // R
